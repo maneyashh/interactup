@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id                 String         @id @default(cuid())
+  slug               String         @unique
+  title              String
+  category           String
+  city               String?
+  venue              String?
+  startsAt           DateTime?
+  endsAt             DateTime?
+  format             String         @default("Online")
+  excerpt            String
+  description        String
+  agenda             String?
+  image              String?
+  registrationLink   String?
+  status             String         @default("LISTED")
+  featured           Boolean        @default(false)
+  sample             Boolean        @default(false)
+  source             String?
+  registrations      Registration[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  @@index([category, city, startsAt])
+}
+
+model Registration {
+  id         String   @id @default(cuid())
+  eventId    String
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name       String
+  email      String
+  phone      String?
+  note       String?
+  createdAt  DateTime @default(now())
+  @@unique([eventId, email])
+  @@index([createdAt])
+}
+
+model Submission {
+  id         String   @id @default(cuid())
+  type       String
+  name       String
+  email      String
+  organization String?
+  message    String?
+  metadata   String?
+  sample     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  @@index([type, createdAt])
+}
+
+model Initiative {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String
+  summary     String
+  description String
+  audience    String   @default("students")
+  href        String?
+  image       String?
+  featured    Boolean  @default(false)
+  sample      Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  updatedAt   DateTime @updatedAt
+}
+
+model Partner {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  kind        String   @default("Partner")
+  description String?
+  logo        String?
+  website     String?
+  city        String?
+  sample      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model College {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  city        String
+  region      String?
+  latitude    Float?
+  longitude   Float?
+  chapter     Boolean  @default(false)
+  sample      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([name, city])
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  quote       String
+  person      String
+  role        String
+  image       String?
+  featured    Boolean  @default(false)
+  sample      Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TeamMember {
+  id          String   @id @default(cuid())
+  name        String
+  role        String
+  tenure      String?
+  bio         String?
+  image       String?
+  email       String?
+  sortOrder   Int      @default(0)
+  sample      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ReachLocation {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  kind        String   @default("City")
+  city        String?
+  region      String?
+  latitude    Float?
+  longitude   Float?
+  detail      String?
+  sample      Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([kind, city])
+}
+
+model FaqEntry {
+  id        String   @id @default(cuid())
+  question  String   @unique
+  answer    String
+  sortOrder Int      @default(0)
+  sample    Boolean  @default(false)
+}
+
+model GalleryItem {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String
+  tag         String
+  mediaType   String   @default("image")
+  src         String   @unique
+  sample      Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Announcement {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  body        String
+  publishedAt DateTime?
+  href        String?
+  featured    Boolean  @default(false)
+  sample      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([publishedAt])
+}
+
+model PageContent {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  eyebrow     String?
+  description String?
+  body        String
+  sample      Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}

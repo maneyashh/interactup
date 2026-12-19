@@ -1,0 +1,7 @@
+import { ImageResponse } from "next/og";
+import { prisma } from "@/lib/prisma";
+export const runtime="nodejs";
+export const alt="InteractUp event listing";
+export const size={width:1200,height:630};
+export const contentType="image/png";
+export default async function Image({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const event=await prisma.event.findUnique({where:{slug}});return new ImageResponse(<div style={{height:"100%",width:"100%",display:"flex",flexDirection:"column",justifyContent:"space-between",padding:72,background:"radial-gradient(circle at 83% 12%, rgba(255,90,31,.22), transparent 35%), #050507",color:"#F5F5F7",fontFamily:"Arial"}}><div style={{display:"flex",alignItems:"center",gap:18,fontSize:26,letterSpacing:5}}><div style={{width:13,height:13,borderRadius:99,background:"#FF5A1F"}}/>INTERACTUP <span style={{color:"#A1A1AA",fontSize:16,letterSpacing:3}}> / EVENT LISTING</span></div><div style={{display:"flex",flexDirection:"column",gap:22}}><div style={{fontSize:19,color:"#FF8A4C",textTransform:"uppercase",letterSpacing:4}}>{event?.category||"Community"} {event?.city?`· ${event.city}`:"· InteractUp"}</div><div style={{fontSize:66,fontWeight:600,lineHeight:1.05,letterSpacing:-3,maxWidth:1040}}>{event?.title||"A room to find your people."}</div><div style={{fontSize:23,color:"#A1A1AA",maxWidth:950}}>{event?.excerpt||"Show up. Speak. Grow together."}</div></div><div style={{fontSize:16,letterSpacing:4,color:"#A1A1AA"}}>INTERACTUP.IN</div></div>,size)}

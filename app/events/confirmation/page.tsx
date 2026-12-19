@@ -1,0 +1,1 @@
+import type {Metadata} from "next";import {ConfirmationClient} from "@/components/event-registration";export const metadata:Metadata={title:"Registration received",robots:{index:false,follow:false}};export default function Confirmation(){return <main id="main" className="content-section"><div className="container" style={{maxWidth:760}}><ConfirmationClient/></div></main>}

@@ -1,0 +1,42 @@
+name: Quality checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: file:./dev.db
+      ADMIN_SESSION_SECRET: ci-only-session-secret-not-for-production
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3212
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Audit dependency vulnerabilities
+        run: npm audit --audit-level=moderate
+      - name: Install Chromium for browser QA
+        run: npx playwright install --with-deps chromium
+      - name: Initialize local SQLite database and source content
+        run: npm run db:setup
+      - name: Audit content provenance and sample markers
+        run: npm run content:audit -- --strict-sources
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
+      - name: Production browser, accessibility, route, and budget smoke tests
+        run: npm run e2e
+        env:
+          CI: true

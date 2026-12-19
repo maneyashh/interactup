@@ -1,0 +1,74 @@
+{
+  "practiceTopics": [
+    { "text": "Describe a small decision that changed your day.", "sample": true },
+    { "text": "Should everyone learn to cook? Make your case.", "sample": true },
+    { "text": "What does a good teammate do when nobody is watching?", "sample": true },
+    { "text": "If your city had one extra public space, what should it become?", "sample": true },
+    { "text": "Is curiosity more useful than certainty?", "sample": true },
+    { "text": "Talk about something you changed your mind about.", "sample": true }
+  ],
+  "pathfinderQuestions": [
+    {
+      "question": "What is your current profile?",
+      "sample": false,
+      "answers": [
+        { "label": "Undergraduate Student (All Streams & Disciplines)", "value": "student" },
+        { "label": "Postgraduate or Specialized Degree (Any Field)", "value": "postgraduate" },
+        { "label": "Early Stage Founder or Entrepreneur", "value": "founder" },
+        { "label": "General Corporate Working Professional", "value": "professional" },
+        { "label": "Creative Writer, Actor, or Artist", "value": "creative" }
+      ]
+    },
+    {
+      "question": "What is your highest upskilling priority?",
+      "sample": false,
+      "answers": [
+        { "label": "Impromptu Speaking, Stage Fear & Fluency", "value": "fluency" },
+        { "label": "Personal Branding & LinkedIn Networks", "value": "branding" },
+        { "label": "Mental Wellness, Support & True Friends", "value": "wellness" },
+        { "label": "Structured Problem-Solving, Casework & Analytical Skills", "value": "analytical" },
+        { "label": "Pitching Startups & Raising Venture Funding", "value": "startup" }
+      ]
+    },
+    {
+      "question": "What is your weekly commitment capability?",
+      "sample": false,
+      "answers": [
+        { "label": "Highly consistent: Active weekly meetings", "value": "weekly" },
+        { "label": "Flexible: Bi-weekly workshops & panels", "value": "flexible" },
+        { "label": "Casual: Weekend debates & open DMs", "value": "casual" }
+      ]
+    }
+  ],
+  "pathfinderMatches": {
+    "sample": true,
+    "source": "https://www.interactup.in/",
+    "notice": "Sample recommendation mapping only. Initiative matches are not an official assessment, eligibility decision, or confirmation of current availability. Confirm details with InteractUp.",
+    "profiles": {
+      "student": "core-student-community",
+      "postgraduate": "interactup-professionals",
+      "founder": "start-up-group",
+      "professional": "interactup-professionals",
+      "creative": "theatre-group"
+    },
+    "priorities": {
+      "fluency": "fluency-weekend-sessions",
+      "branding": "linkedin-personal-branding",
+      "wellness": "connect-circle",
+      "analytical": "mind-nutrients",
+      "startup": "start-up-group"
+    },
+    "commitments": {
+      "weekly": "fluency-weekend-sessions",
+      "flexible": "interactup-professionals",
+      "casual": "connect-circle"
+    }
+  },
+  "milestoneOptions": [
+    { "label": "Speaking practice", "sample": true },
+    { "label": "Peer learning", "sample": true },
+    { "label": "Live project", "sample": true },
+    { "label": "Community connection", "sample": true },
+    { "label": "Startup experiment", "sample": true }
+  ]
+}
